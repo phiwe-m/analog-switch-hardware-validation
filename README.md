@@ -1,33 +1,79 @@
-# analog-switch-hardware-validation
-Analog switch test circuit design and hardware validation for an embedded control application
+# Analog Switch Hardware Validation — Drive-by-Wire System
 
-Project Overview
+## Project Overview
 
-Capstone project required us to investigatw replacing mechanical relays with an analog switch that routes the manual vehicle signals and PS5 controller inputs to control the car. My part of the project so far has been developing a hardware testing approach to evaluate the functionality of SN3257 analog switches intended for a drive-by-wire system.
-The tests are designed to simulate relevant operating conditions without requiring connection to an actual vehicle, allowing switching behavior to be evaluated before integration.
+Investigated the replacement of mechanical relays with SN3257 analog switches for a vehicle drive-by-wire system capable of selecting between manual vehicle signals and PS5 controller-based inputs.
 
-Test Design
+My responsibilities included hardware validation, system schematic design, technical project planning, and translating client requirements into actionable engineering tasks.
 
-I designed a test circuit and methodology using:
+## Engineering Objectives
 
-- Potentiometer: Simulates variable analog inputs from the vehicle's manual controls.
-- Periodic LED blinking: Simulates PS5-generated control activity for testing purposes.
-- ESP32 microcontroller: Provides control logic for selecting between manual and automated input paths.
-- SN3257 analog switches: Route the selected analog input signals to the output.
+- Evaluate analog signal-routing accuracy.
+- Investigate switching behavior under simulated operating conditions.
+- Identify potential hardware faults before system integration.
+- Investigate power-loss behavior and manual takeover requirements.
+- Develop an updated system schematic incorporating analog switches.
 
-Hardware Validation
+## Test System
 
-I developed a phased testing approach to validate the analog switching circuitry before integration into the complete drive-by-wire system.
-Initial testing uses a potentiometer to simulate variable analog signals from the vehicle's manual controls, while continuous periodic LED blinking serves as a simplified representation of PS5 control activity. This allows the switching circuitry to be evaluated under controlled conditions without introducing the additional complexity of the complete controller interface.
+| Component | Function |
+|---|---|
+| ESP32 | Switching control logic |
+| SN3257 | Analog signal routing |
+| Potentiometer | Simulated manual vehicle inputs |
+| Periodic LED blinking | Simulated PS5 control activity |
 
-In parallel, I am investigating a supercapacitor-based power-loss mitigation solution proposed by a teammate to determine how the analog switches behave during power interruptions and whether the circuit can maintain the required functionality long enough to support manual operation.
-Testing was performed across multiple channels to verify that the selected analog signals were correctly routed.
-The testing also helped identify unexpected component behavior and potential hardware faults before system integration.
+## My Technical Contributions
 
+- Designed hardware test schematics using Altium Designer.
+- Developed a phased hardware validation methodology.
+- Interpreted component datasheets and operating requirements.
+- Conducted multi-channel voltage measurements.
+- Investigated unexpected switching behavior and potential hardware faults.
+- Designed the final system schematic incorporating SN3257 analog switches in place of mechanical relays.
 
-Tools and Skills
-Altium Designer, ESP32, analog circuit testing, schematic design, datasheet interpretation, voltage measurements, hardware troubleshooting, and test procedure development.
+## Project Management and Client Requirements
 
-Future works
-- The next phase will incorporate the actual PS5 controller to evaluate signal routing and manual takeover behavior under more representative operating conditions.
-- Drawing up a schematic for the new system with SN3257 instead of relays and routing the PCB, pending approval of our project mentor/client
+In addition to my technical responsibilities, I assumed project coordination and administrative responsibilities to ensure engineering activities aligned with client expectations.
+
+- Translated client requirements into actionable engineering tasks.
+- Established measurable task completion and acceptance criteria.
+- Defined engineering deliverables based on client requirements.
+- Contributed to project planning and task organization.
+- Participated in Preliminary Design Reviews (PDRs) and Critical Design Reviews (CDRs).
+- Supported the alignment of technical decisions with overall project objectives.
+
+## Experimental Results
+
+Representative bench measurements:
+
+| Input Voltage | Output Voltage |
+|---|---|
+| 0.97 V | 0.98 V |
+| 1.74 V | 1.75 V |
+| 3.30 V | 3.30 V |
+
+These measurements demonstrate close agreement between selected input and output voltages on a functioning test board.
+
+Testing also identified unexpected near-zero output voltages on a separate board, requiring further hardware troubleshooting.
+
+## Power-Loss Investigation
+
+Investigating a supercapacitor-based power-loss mitigation solution proposed by a teammate to evaluate analog-switch behavior during supply interruptions.
+
+## Future Work
+
+- Integrate the actual PS5 controller into the test setup.
+- Evaluate manual takeover behavior under representative operating conditions.
+- Continue investigating power-loss mitigation.
+- Progress the completed system schematic toward PCB implementation and system integration.
+
+## Tools and Skills
+
+**Technical:** Altium Designer, ESP32, analog circuit design, schematic development, datasheet interpretation, voltage measurements, hardware validation and troubleshooting.
+
+**Project Management:** Requirements analysis, task decomposition, acceptance criteria development, engineering deliverables, client-oriented project planning, PDRs and CDRs.
+
+## Project Scope
+
+Testing was performed under simulated bench conditions. Successful vehicle integration and fail-safe manual takeover have not yet been established by these tests.
