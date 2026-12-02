@@ -23,6 +23,12 @@ My responsibilities included hardware validation, system schematic design, techn
 | Potentiometer | Simulated manual vehicle inputs |
 | Periodic LED blinking | Simulated PS5 control activity |
 
+## System Schematic and Design Architecture
+
+![Proposed drive-by-wire system schematic](images/dbw-system-schematic.png)
+
+The proposed Altium schematic integrates an ESP32, two SN3257 analog switches for six-channel signal selection, two MCP4728 DACs for automated analog commands, an ADS1115 ADC for signal acquisition, and an MCP2515 CAN controller interface. The design replaces mechanical relay-based signal selection with solid-state analog switching. The schematic represents a proposed architecture, not a validated vehicle-ready or fail-safe implementation.
+
 ## My Technical Contributions
 
 - Designed hardware test schematics using Altium Designer.
@@ -47,11 +53,13 @@ In addition to my technical responsibilities, I assumed project coordination and
 
 Representative bench measurements:
 
-| Input Voltage | Output Voltage |
-|---|---|
-| 0.97 V | 0.98 V |
-| 1.74 V | 1.75 V |
-| 3.30 V | 3.30 V |
+| Input Voltage | Output Voltage | Absolute Deviation | Relative Deviation |
+|---|---|---|---|
+| 0.97 V | 0.98 V | 10 mV | 1.03% |
+| 1.74 V | 1.75 V | 10 mV | 0.57% |
+| 3.30 V | 3.30 V | 0 mV | 0.00% |
+
+The maximum observed deviation across these three reported measurements was 10 mV. These preliminary readings do not establish full-range accuracy, measurement uncertainty, or fail-safe performance.
 
 These measurements demonstrate close agreement between selected input and output voltages on a functioning test board.
 
