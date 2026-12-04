@@ -67,14 +67,21 @@ Testing also identified unexpected near-zero output voltages on a separate board
 
 ## Power-Loss Investigation
 
-Investigating a supercapacitor-based power-loss mitigation solution proposed by a teammate to evaluate analog-switch behavior during supply interruptions.
+The team investigated a supercapacitor-based power-loss mitigation solution proposed by a teammate. Fail-safe performance during supply interruptions was not established by the completed bench testing.
 
-## Future Work
+## Project Completion and Handover
 
-- Integrate the actual PS5 controller into the test setup.
-- Evaluate manual takeover behavior under representative operating conditions.
-- Continue investigating power-loss mitigation.
-- Progress the completed system schematic toward PCB implementation and system integration.
+The capstone project concluded in December 2026 with a final presentation and the preparation of engineering handover documentation for the incoming team.
+
+The completed work included system schematic development, preliminary analog switch hardware validation, component selection, and documentation of experimental findings.
+
+The remaining activities have been transferred to the incoming team:
+
+- Manufacture and assemble the designed PCB.
+- Integrate the PCB into the vehicle's drive-by-wire system.
+- Conduct vehicle-level testing and validate system functionality and safety.
+
+This marks the completion of our team's design and preliminary hardware validation responsibilities.
 
 ## Tools and Skills
 
